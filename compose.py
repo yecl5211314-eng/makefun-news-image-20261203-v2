@@ -33,8 +33,8 @@ def paste_cover(canvas, path, box):
     nw, nh = int(im.width * scale + 0.5), int(im.height * scale + 0.5)
     im = im.resize((nw, nh), Image.LANCZOS)
     left = (nw - tw) // 2
-    # portrait sources: anchor to the top so faces are not cut off
-    top = 0 if im.height >= im.width else (nh - th) // 2
+    # portrait sources: face sits in the upper-middle, so crop ~28% down
+    top = int((nh - th) * 0.28) if im.height >= im.width else (nh - th) // 2
     top = min(top, nh - th)
     im = im.crop((left, top, left + tw, top + th))
     canvas.paste(im, (x0, y0))
@@ -75,7 +75,7 @@ def main():
     for ln in wrap(d, "Russian strikes kill 25 in Ukraine; drone hits German embassy in Kyiv", font(SERIF_B, 38), 960):
         d.text((32, y), ln, font=font(SERIF_B, 38), fill=BLACK)
         y += 43
-    sub = "U.S. Secretary of State Rubio warns the war risks spreading. Poland urges NATO to shoot down Russian missiles."
+    sub = "In overnight strikes, the U.S. Secretary of State Rubio warns the war risks spreading. Poland urges NATO to shoot down Russian missiles."
     y += 2
     for ln in wrap(d, sub, font(SANS, 19), 960):
         d.text((32, y), ln, font=font(SANS, 19), fill=DARK)
@@ -86,7 +86,7 @@ def main():
     y += 14
     # three columns
     cols = [
-        ("buffett", "WARREN BUFFETT DIES AT 96", "The legendary American investor dies at 96, closing an era in global finance."),
+        ("buffett", "WARREN BUFFETT, 96 — TRIBUTES POUR IN", "The legendary investor died on 1 December; tributes continued worldwide."),
         ("beijing", "KIM MEETS XI IN BEIJING", "Kim Jong Un's first state visit to China in over a decade. Xi pledges deeper China-North Korea ties."),
         ("congo", "CONGO EBOLA VACCINE TRIAL", "Congo begins an Ebola vaccine trial as the outbreak's death toll passes 6,000."),
     ]
